@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎤 Chi vince Sanremo 2026? L'IA risponde</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0D1B2A; --cream:#F5F0E8; --warm:#FAF7F2;
+  --gold:#C9A84C; --red:#D4402A; --blue:#4E9AF1;
+  --green:#2D6A4F; --lgreen:#95D5B2; --muted:#6B7280;
+  --text:#1A1A2E; --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--text);overflow-x:hidden}
+
+/* --- HERO --- */
+.hero{
+min-height:100vh;background:var(--navy);
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+position:relative;overflow:hidden;padding:80px 24px 60px;
+text-align:center;
+}
+.hero::before{
+content:'';position:absolute;inset:0;
+background:
+radial-gradient(ellipse 70% 50% at 15% 55%,rgba(201,168,76,.13) 0%,transparent 60%),
+radial-gradient(ellipse 55% 70% at 85% 25%,rgba(212,64,42,.10) 0%,transparent 60%),
+repeating-linear-gradient(45deg,transparent,transparent 50px,rgba(255,255,255,.012) 50px,rgba(255,255,255,.012) 51px);
+}
+.hero>*{position:relative;z-index:1}
+.eyebrow{
+font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;
+text-transform:uppercase;color:var(--gold);margin-bottom:28px;
+opacity:0;animation:up .8s .2s forwards;
+}
+.hero-h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(58px,10vw,120px);font-weight:900;color:var(--white);
+line-height:.9;letter-spacing:-3px;
+opacity:0;animation:up .8s .4s forwards;
+}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.hero-sub{
+font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.5);
+margin-top:32px;font-weight:300;max-width:500px;line-height:1.65;
+opacity:0;animation:up .8s .6s forwards;
+}
+.badges{
+margin-top:48px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+opacity:0;animation:up .8s .8s forwards;
+}
+.badge{
+background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+border-radius:100px;padding:8px 18px;font-size:12px;font-weight:500;
+color:rgba(255,255,255,.7);font-family:'DM Mono',monospace;letter-spacing:.5px;
+}
+.badge.g{border-color:rgba(201,168,76,.4);color:var(--gold)}
+.scroll-arrow{
+position:absolute;bottom:40px;
+display:flex;flex-direction:column;align-items:center;gap:6px;
+color:rgba(255,255,255,.25);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+animation:bob 2.4s ease infinite;
+}
+.scroll-arrow::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,rgba(255,255,255,.25),transparent)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* --- SEZIONI GENERALI --- */
+.sec{padding:90px 24px;max-width:1080px;margin:0 auto}
+.sec-lbl{
+font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;
+text-transform:uppercase;color:var(--red);margin-bottom:14px;
+display:flex;align-items:center;gap:10px;
+}
+.sec-lbl::after{content:'';width:48px;height:1px;background:currentColor;opacity:.4}
+.sec-h2{
+font-family:'Playfair Display',serif;
+font-size:clamp(34px,5vw,58px);font-weight:700;
+line-height:1.05;letter-spacing:-1px;margin-bottom:18px;
+}
+.sec-p{font-size:17px;line-height:1.75;color:#444;max-width:660px}
+.sep{width:56px;height:2px;background:var(--red);margin:28px 0}
+
+/* --- SPIEGAZIONE PASSI --- */
+.steps{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:2px;margin-top:56px;background:#e5e0d8;border-radius:18px;overflow:hidden;
+}
+.step{background:var(--warm);padding:40px 32px;position:relative;transition:background .25s}
+.step:hover{background:#fff}
+.step-n{
+font-family:'Playfair Display',serif;font-size:80px;font-weight:900;
+color:rgba(0,0,0,.04);position:absolute;top:10px;right:18px;line-height:1;
+}
+.step-ico{font-size:34px;margin-bottom:18px;display:block}
+.step h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:10px}
+.step p{font-size:14.5px;line-height:1.65;color:#555;position:relative}
+
+/* --- VS PARADIGMI --- */
+.alt-sec{background:#fff;padding:80px 24px}
+.alt-inner{max-width:1080px;margin:0 auto}
+.vs-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;margin-top:56px;align-items:stretch}
+.vs-box{border:2px solid #e8e2d8;border-radius:18px;padding:38px 32px}
+.vs-box.win{
+border-color:var(--red);
+background:linear-gradient(135deg,#fff 0%,#fff9f7 100%);
+position:relative;
+}
+.vs-box.win::before{
+content:'PIU ACCURATO';position:absolute;top:18px;right:18px;
+background:var(--red);color:#fff;font-size:9px;font-weight:700;
+letter-spacing:2px;padding:4px 10px;border-radius:100px;
+font-family:'DM Mono',monospace;
+}
+.vs-mid{display:flex;align-items:center;justify-content:center;
+font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--muted)}
+.vs-box h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.vs-algo{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:18px}
+.vs-q{font-size:14px;color:#888;margin-bottom:18px;font-style:italic}
+.vs-box ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.vs-box li{font-size:13.5px;line-height:1.5;color:#555;padding-left:18px;position:relative}
+.vs-box li::before{content:'→';position:absolute;left:0;color:var(--muted)}
+.vs-box.win li::before{color:var(--red)}
+
+/* --- METRICHE DARK --- */
+.dark-sec{background:var(--navy);padding:90px 24px}
+.dark-inner{max-width:1080px;margin:0 auto}
+.dark-sec .sec-lbl{color:var(--gold)}
+.dark-sec .sec-lbl::after{background:var(--gold)}
+.dark-sec .sec-h2{color:var(--white)}
+.dark-sec .sec-p{color:rgba(255,255,255,.5)}
+.dark-sec .sep{background:var(--gold)}
+.metric-row{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:2px;margin-top:56px;background:rgba(255,255,255,.04);border-radius:18px;overflow:hidden;
+}
+.mc{padding:38px 26px;background:rgba(255,255,255,.03);transition:background .25s;cursor:default}
+.mc:hover{background:rgba(255,255,255,.07)}
+.mc-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;
+text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px}
+.mc-val{font-family:'Playfair Display',serif;font-size:54px;font-weight:900;line-height:1;margin-bottom:6px}
+.mc-val.g{color:var(--gold)}.mc-val.r{color:#E87461}.mc-val.b{color:#7DB5F0}.mc-val.gr{color:var(--lgreen)}
+.mc-desc{font-size:12.5px;color:rgba(255,255,255,.38);line-height:1.5}
+.mc-tag{margin-top:10px;font-family:'DM Mono',monospace;font-size:11px}
+.mc-tag span{
+display:inline-block;padding:3px 9px;border-radius:100px;
+background:rgba(149,213,178,.15);color:var(--lgreen);
+}
+
+/* barre confronto */
+.cmp-wrap{margin-top:70px}
+.cmp-title{
+color:var(--gold);font-family:'DM Mono',monospace;font-size:10px;
+letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;
+}
+.cmp-legend{
+display:flex;gap:24px;margin-bottom:28px;
+}
+.cleg{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.5)}
+.cleg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.cmp-row{
+display:grid;grid-template-columns:150px 1fr 70px 1fr 70px;
+gap:12px;align-items:center;
+padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.cmp-row.hdr{
+font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;
+text-transform:uppercase;color:rgba(255,255,255,.25);
+padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.cmp-name{font-size:13px;font-weight:500;color:rgba(255,255,255,.75)}
+.bar-wrap{display:flex;align-items:center;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.bf-b{background:linear-gradient(90deg,#4e9af1,#7DB5F0)}
+.bf-r{background:linear-gradient(90deg,var(--red),#E87461)}
+.bnum{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;text-align:right}
+.bnum.b{color:#7DB5F0}.bnum.r{color:#E87461}
+
+/* --- RANKING --- */
+.rank-sec{padding:90px 24px;max-width:860px;margin:0 auto}
+.rank-list{margin-top:56px;display:flex;flex-direction:column;gap:3px}
+.ri{
+display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:center;
+padding:18px 24px;border-radius:14px;background:#fff;
+border:1.5px solid transparent;
+transition:border-color .25s,box-shadow .25s,transform .2s;
+opacity:0;transform:translateX(-18px);
+}
+.ri.vis{
+opacity:1;transform:none;
+transition:opacity .5s ease,transform .5s ease,border-color .25s,box-shadow .25s;
+}
+.ri:hover{border-color:var(--red);box-shadow:0 4px 18px rgba(212,64,42,.08);transform:translateX(3px)}
+.ri.r1{background:linear-gradient(135deg,#FFF9ED,#FFFDF7);border-color:rgba(201,168,76,.3);padding:26px 24px}
+.ri.r2{background:linear-gradient(135deg,#F8FAFE,#FAFCFF);border-color:rgba(168,184,200,.25)}
+.ri.r3{background:linear-gradient(135deg,#FEF9F5,#FFFCF9);border-color:rgba(184,115,51,.2)}
+.rn{
+display:flex;align-items:center;justify-content:center;
+width:46px;height:46px;border-radius:11px;
+font-family:'Playfair Display',serif;font-weight:900;font-size:20px;
+}
+.rn.go{background:rgba(201,168,76,.12);color:#8B6914}
+.rn.si{background:rgba(168,184,200,.15);color:#5A6E7F}
+.rn.br{background:rgba(184,115,51,.12);color:#7A4E1E}
+.rn.pl{background:#F5F0E8;color:#999;font-size:15px}
+.ri-info{}
+.ri-art{font-family:'Playfair Display',serif;font-weight:700;font-size:17px;margin-bottom:2px}
+.r1 .ri-art{font-size:21px}
+.ri-song{font-size:12.5px;color:var(--muted);font-style:italic}
+.ri-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:9.5px;font-family:'DM Mono',monospace;letter-spacing:.5px;padding:4px 9px;border-radius:100px;white-space:nowrap}
+.tp{background:#EDF7F1;color:#2D6A4F}.tn{background:#FDECEA;color:#922B21}
+.tne{background:#F5F0E8;color:#999}.tsoc{background:#EEF4FD;color:#1A5276}
+.rank-note{margin-top:36px;font-size:12.5px;color:#aaa;font-style:italic;line-height:1.65}
+
+/* --- INSIGHT --- */
+.ins-sec{background:#F5F0E8;padding:90px 24px}
+.ins-inner{max-width:1080px;margin:0 auto}
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:56px}
+.ic{background:#fff;border-radius:18px;padding:38px 32px;position:relative;overflow:hidden}
+.ic::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.ic.c1::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.ic.c2::after{background:linear-gradient(90deg,var(--red),transparent)}
+.ic.c3::after{background:linear-gradient(90deg,var(--green),transparent)}
+.ic-ico{font-size:34px;margin-bottom:18px;display:block}
+.ic h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;margin-bottom:12px}
+.ic p{font-size:14.5px;line-height:1.7;color:#555}
+.ic strong{color:var(--text);font-weight:600}
+
+/* --- FOOTER --- */
+footer{background:var(--navy);padding:60px 24px;text-align:center;
+color:rgba(255,255,255,.3);font-size:12.5px;line-height:2}
+footer a{color:var(--gold);text-decoration:none}
+footer strong{color:rgba(255,255,255,.55)}
+
+/* --- RESPONSIVE --- */
+@media(max-width:720px){
+.vs-grid{grid-template-columns:1fr}.vs-mid{display:none}
+.cmp-row{grid-template-columns:110px 1fr 60px}
+.cmp-row>:nth-child(4),.cmp-row>:nth-child(5){display:none}
+.ri{grid-template-columns:46px 1fr}.ri-tags{display:none}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="eyebrow">Machine Learning x Festival di Sanremo x 2026</p>
+  <h1 class="hero-h1">Chi vince<br><em>Sanremo</em><br>2026?</h1>
+  <p class="hero-sub">Abbiamo addestrato un'intelligenza artificiale su 13 anni di festival per rispondere a questa domanda. Ecco cosa ha scoperto.</p>
+  <div class="badges">
+    <span class="badge g">304 brani analizzati</span>
+    <span class="badge">2013-2026</span>
+    <span class="badge">2 algoritmi</span>
+    <span class="badge">19 variabili</span>
+  </div>
+  <div class="scroll-arrow">Scorri</div>
+</section>
+
+<section class="sec">
+  <p class="sec-lbl">01 - Come funziona</p>
+  <h2 class="sec-h2">L'IA guarda quello<br>che noi ignoriamo</h2>
+  <p class="sec-p">Il modello non ascolta la musica. Legge i testi, misura la popolarità degli artisti e riconosce i pattern nascosti nei 13 anni di festival precedenti.</p>
+  <div class="sep"></div>
+  <div class="steps">
+    <div class="step"><span class="step-n">1</span><span class="step-ico">📝</span>
+      <h3>Analizza i testi</h3>
+      <p>Per ogni canzone misura il sentiment (positivo/negativo), la leggibilità del testo, la lunghezza e la ricchezza del vocabolario.</p>
+    </div>
+    <div class="step"><span class="step-n">2</span><span class="step-ico">📱</span>
+      <h3>Legge i social</h3>
+      <p>YouTube subscribers, view totali del canale, visite Wikipedia negli ultimi 30 giorni. Chi è già famoso porta con sé i voti del televoto.</p>
+    </div>
+    <div class="step"><span class="step-n">3</span><span class="step-ico">🏆</span>
+      <h3>Studia la storia</h3>
+      <p>Quante volte ha già partecipato l'artista? Ha mai vinto? L'esperienza dell'Ariston è una variabile reale e misurabile.</p>
+    </div>
+    <div class="step"><span class="step-n">4</span><span class="step-ico">🤖</span>
+      <h3>Prevede il ranking</h3>
+      <p>Due algoritmi diversi - Regressione e LambdaMART - imparano dai pattern del passato e producono la classifica prevista per il 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt-sec">
+  <div class="alt-inner">
+    <p class="sec-lbl">02 - I due metodi</p>
+    <h2 class="sec-h2">Regressione<br>vs LambdaMART</h2>
+    <p class="sec-p">Stessi dati, due "filosofie" diverse. La domanda che si pongono è opposta - e cambia tutto.</p>
+    <div class="sep"></div>
+    <div class="vs-grid">
+      <div class="vs-box">
+        <p class="vs-algo">GBM + RANDOM FOREST</p>
+        <h3>Regressione</h3>
+        <p class="vs-q">"Quanti punti vale questo brano?"</p>
+        <ul>
+          <li>Assegna un voto a ogni canzone</li>
+          <li>Ordina per voto finale</li>
+          <li>Sbagliare il 1° posto pesa come sbagliare il 15°</li>
+          <li>Più semplice da interpretare</li>
+          <li>Top-1 accuracy: 7.7%</li>
+        </ul>
+      </div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-box win">
+        <p class="vs-algo">LIGHTGBM LAMBDAMART</p>
+        <h3>Learning to Rank</h3>
+        <p class="vs-q">"Questo brano batte quell'altro?"</p>
+        <ul>
+          <li>Confronta le canzoni direttamente tra loro</li>
+          <li>Sbagliare il vincitore costa molto di più</li>
+          <li>Ottimizza direttamente la cima della classifica</li>
+          <li>La tecnica usata da Google e Spotify</li>
+          <li>Top-1 accuracy: 23.1% - 3x meglio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-sec">
+  <div class="dark-inner">
+    <p class="sec-lbl">03 - I risultati</p>
+    <h2 class="sec-h2">Quanto ci azzecca?</h2>
+    <p class="sec-p">Validato su 13 anni reali di festival. Il caso puro darebbe 5% di probabilità di indovinare il vincitore. Noi arriviamo al 23%.</p>
+    <div class="sep"></div>
+    <div class="metric-row">
+      <div class="mc">
+        <p class="mc-lbl">Top-1 - Vincitore esatto</p>
+        <p class="mc-val g">23%</p>
+        <p class="mc-desc">Il vincitore reale finisce al 1° posto previsto in 3 anni su 13 (2013, 2017, 2021)</p>
+        <div class="mc-tag"><span>vs 5% del caso puro -> 4.6x meglio</span></div>
+      </div>
+      <div class="mc">
+        <p class="mc-lbl">Top-3 - Nel podio</p>
+        <p class="mc-val b">38%</p>
+        <p class="mc-desc">Quasi 4 anni su 10 il vincitore reale è tra i 3 nomi che il modello mette in cima</p>
+        <div class="mc-tag"><span>vs 18% del caso -> 2.1x meglio</span></div>
+      </div>
+      <div class="mc">
+        <p class="mc-lbl">Top-5 - Nei primi 5</p>
+        <p class="mc-val gr">46%</p>
+        <p class="mc-desc">In 6 anni su 13 il vincitore è tra i 5 favoriti previsti dall'algoritmo</p>
+        <div class="mc-tag"><span>vs 30% del caso -> 1.5x meglio</span></div>
+      </div>
+      <div class="mc">
+        <p class="mc-lbl">ROC-AUC vincitore</p>
+        <p class="mc-val r">0.70</p>
+        <p class="mc-desc">Capacità di distinguere il vincitore dai non-vincitori (0.5 = caso puro, 1.0 = perfetto)</p>
+        <div class="mc-tag"><span>significativamente sopra il caso</span></div>
+      </div>
+    </div>
+    <div class="cmp-wrap">
+      <p class="cmp-title">Confronto metrica per metrica</p>
+      <div class="cmp-legend">
+        <div class="cleg"><div class="cleg-dot" style="background:#7DB5F0"></div>Regressione</div>
+        <div class="cleg"><div class="cleg-dot" style="background:#E87461"></div>LambdaMART</div>
+      </div>
+      <div class="cmp-row hdr">
+        <span>Metrica</span><span style="text-align:right;padding-right:6px">Regressione</span>
+        <span></span><span>LambdaMART</span><span></span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-name">Top-1 Accuracy</span>
+        <div class="bar-wrap"><div class="bar-fill bf-b" data-w="33"></div></div>
+        <span class="bnum b">7.7%</span>
+        <div class="bar-wrap"><div class="bar-fill bf-r" data-w="100"></div></div>
+        <span class="bnum r">23.1%</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-name">Top-3 Accuracy</span>
+        <div class="bar-wrap"><div class="bar-fill bf-b" data-w="80"></div></div>
+        <span class="bnum b">30.8%</span>
+        <div class="bar-wrap"><div class="bar-fill bf-r" data-w="100"></div></div>
+        <span class="bnum r">38.5%</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-name">MRR</span>
+        <div class="bar-wrap"><div class="bar-fill bf-b" data-w="67"></div></div>
+        <span class="bnum b">0.244</span>
+        <div class="bar-wrap"><div class="bar-fill bf-r" data-w="100"></div></div>
+        <span class="bnum r">0.365</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-name">NDCG@5</span>
+        <div class="bar-wrap"><div class="bar-fill bf-b" data-w="91"></div></div>
+        <span class="bnum b">0.353</span>
+        <div class="bar-wrap"><div class="bar-fill bf-r" data-w="100"></div></div>
+        <span class="bnum r">0.388</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rank-sec">
+  <p class="sec-lbl">04 - La previsione</p>
+  <h2 class="sec-h2">La classifica<br>secondo l'IA</h2>
+  <p class="sec-p">Algoritmo: LambdaMART (LightGBM). I tag mostrano il sentiment del testo e il livello di popolarità social dell'artista.</p>
+  <div class="sep"></div>
+  <div class="rank-list" id="rlist">
+    <div class="ri r1"><div class="rn go">🥇</div><div class="ri-info"><div class="ri-art">Dargen D'Amico</div><div class="ri-song">Ai ai</div></div><div class="ri-tags"><span class="tag tn">Testo Negativo</span><span class="tag tsoc">Social Alto</span></div></div>
+    <div class="ri r2"><div class="rn si">🥈</div><div class="ri-info"><div class="ri-art">Serena Brancale</div><div class="ri-song">Qui con me</div></div><div class="ri-tags"><span class="tag tne">Testo Neutro</span><span class="tag tsoc">Social Alto</span></div></div>
+    <div class="ri r3"><div class="rn br">🥉</div><div class="ri-info"><div class="ri-art">Sayf</div><div class="ri-song">Tu mi piaci tanto</div></div><div class="ri-tags"><span class="tag tp">Testo Positivo</span><span class="tag tsoc">Social Molto Alto</span></div></div>
+    <div class="ri"><div class="rn pl">4</div><div class="ri-info"><div class="ri-art">Fedez e Masini</div><div class="ri-song">Male necessario</div></div><div class="ri-tags"><span class="tag tne">Neutro</span><span class="tag tsoc">Social Molto Alto</span></div></div>
+    <div class="ri"><div class="rn pl">5</div><div class="ri-info"><div class="ri-art">Elettra Lamborghini</div><div class="ri-song">Voila</div></div><div class="ri-tags"><span class="tag tp">Testo Positivo</span></div></div>
+    <div class="ri"><div class="rn pl">6</div><div class="ri-info"><div class="ri-art">Samurai Jay</div><div class="ri-song">Ossessione</div></div><div class="ri-tags"><span class="tag tne">Neutro</span></div></div>
+    <div class="ri"><div class="rn pl">7</div><div class="ri-info"><div class="ri-art">Arisa</div><div class="ri-song">Magica favola</div></div><div class="ri-tags"><span class="tag tne">Neutro</span></div></div>
+    <div class="ri"><div class="rn pl">8</div><div class="ri-info"><div class="ri-art">Sal Da Vinci</div><div class="ri-song">Per sempre si</div></div><div class="ri-tags"><span class="tag tp">Positivo</span></div></div>
+    <div class="ri"><div class="rn pl">9</div><div class="ri-info"><div class="ri-art">Tommaso Paradiso</div><div class="ri-song">I romantici</div></div><div class="ri-tags"><span class="tag tne">Neutro</span></div></div>
+    <div class="ri"><div class="rn pl">10</div><div class="ri-info"><div class="ri-art">Enrico Nigiotti</div><div class="ri-song">Ogni volta che non so volare</div></div><div class="ri-tags"><span class="tag tne">Neutro</span></div></div>
+    <div class="ri"><div class="rn pl">11</div><div class="ri-info"><div class="ri-art">Ermal Meta</div><div class="ri-song">Stella stellina</div></div><div class="ri-tags"><span class="tag tne">Neutro</span></div></div>
+    <div class="ri"><div class="rn pl">12</div><div class="ri-info"><div class="ri-art">Michele Bravi</div><div class="ri-song">Prima o poi</div></div><div class="ri-tags"><span class="tag tne">Neutro</span></div></div>
+    <div class="ri"><div class="rn pl">13-23</div><div class="ri-info"><div class="ri-art" style="font-size:13px;color:#999;font-weight:400">Chiello, Fulminacci, Levante, Leo Gassmann, LDA e AKA7even, Raf, Eddie Brock, Tredici Pietro, Nayt, Maria Antonietta e Colombre, Patty Pravo</div><div class="ri-song">Dal 13° al 23° posto</div></div><div class="ri-tags"></div></div>
+  </div>
+  <p class="rank-note">Previsione basata su dati pre-festival: testo dei brani + popolarita social. Non include performance live o reazioni del pubblico in sala.</p>
+</section>
+
+<section class="ins-sec">
+  <div class="ins-inner">
+    <p class="sec-lbl">05 - Cosa abbiamo imparato</p>
+    <h2 class="sec-h2">3 sorprese<br>nei dati</h2>
+    <div class="sep"></div>
+    <div class="ins-grid">
+      <div class="ic c1">
+        <span class="ic-ico">📱</span>
+        <h3>I follower battono le parole</h3>
+        <p>Le prime 3 variabili piu importanti sono tutte social: visite Wikipedia, iscritti YouTube, view del canale. <strong>Il testo della canzone conta meno di quanto pensiamo.</strong></p>
+      </div>
+      <div class="ic c2">
+        <span class="ic-ico">🎯</span>
+        <h3>LambdaMART trova 3x piu spesso il vincitore</h3>
+        <p>La regressione classica indovina il primo posto nel 7.7% dei casi. LambdaMART arriva al 23.1%. Per trovare il vincitore, la domanda giusta e "chi batte chi?".</p>
+      </div>
+      <div class="ic c3">
+        <span class="ic-ico">🌟</span>
+        <h3>L'outsider e il punto cieco dell'IA</h3>
+        <p>Olly (2025) e Angelina Mango (2024) avevano popolarita social moderata. Hanno vinto grazie a performance live straordinarie. <strong>Quella magia, i numeri non la vedono.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Sanremo Winner Predictor</strong> - Progetto open source</p>
+  <p>LambdaMART (LightGBM) + GBM Ensemble - 19 feature - 304 brani 2013-2026</p>
+</footer>
+
+<script>
+const items = document.querySelectorAll('.ri');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('vis'),
+        [...items].indexOf(e.target) * 55);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.08});
+items.forEach(el => io.observe(el));
+
+const bars = document.querySelectorAll('.bar-fill[data-w]');
+bars.forEach(b => { b.style.width = '0'; });
+const bio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      setTimeout(() => { e.target.style.width = e.target.dataset.w + '%'; }, 200);
+      bio.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+bars.forEach(b => bio.observe(b));
+</script>
+
+</body>
+</html>
